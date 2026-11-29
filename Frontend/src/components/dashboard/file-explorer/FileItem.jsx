@@ -16,6 +16,8 @@ export default function FileItem({
 }) {
   const editingInputRef = useRef(null);
 
+ 
+
   useEffect(() => {
     if (editingTarget && editingTarget.id === file.id) {
       editingInputRef.current?.focus();
@@ -24,6 +26,7 @@ export default function FileItem({
 
   return (
     <div
+      id={`FILE-${file.id}`}
       className={styles.fileItem}
       draggable
       onDragStart={(e) => {

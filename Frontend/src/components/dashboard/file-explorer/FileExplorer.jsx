@@ -41,6 +41,8 @@ export default function FileExplorer({
   const nav = useNavigate();
   const page = PAGE_CONFIG[activePage] ?? PAGE_CONFIG.ALL;
 
+
+   const fileExplorerRef = useRef(null);
   // compare two folders/files at a time
   // pinned = 1 gets placed before unpinned = 0
   const sortedFolders = useMemo(
@@ -62,14 +64,19 @@ export default function FileExplorer({
 
   const isSearching = searchQuery.trim() !== "" || filterTags.length > 0;
 
-  const displayedFiles = useMemo(() => {
+  const displayedItems = useMemo(() => {
     if (!isSearching) {
-      return sortedFiles;
+      return;
     }
 
     const itemsToSearch = () => {
-      const filesToSearch = files.filter((file) => !file.isDeleted);
-      const foldersToSearch = folders.filter((folder) => !folder.isDeleted);
+      const filesToSearch = files
+        .filter((file) => !file.isDeleted)
+        .map((file) => ({ ...file, type: "FILE" }));
+
+      const foldersToSearch = folders
+        .filter((folder) => !folder.isDeleted)
+        .map((folder) => ({ ...folder, type: "FOLDER" }));
 
       return [...filesToSearch, ...foldersToSearch];
     };
@@ -78,6 +85,10 @@ export default function FileExplorer({
 
     return SearchFiles(result, searchQuery, filterTags);
   }, [files, sortedFiles, isSearching, searchQuery, filterTags]);
+
+
+  const displayedFolders = isSearching ?  displayedItems.filter((item) => item.type === "FOLDER") : sortedFolders;
+  const displayedFiles = isSearching ? displayedItems.filter((item) => item.type === "FILE") : sortedFiles;
 
   const {
     updateItemPinStatus,
@@ -139,7 +150,24 @@ export default function FileExplorer({
     });
   }
 
+
   function selectItem(item, type) {
+    // clear searching if opened when user clicks an item
+    if(isSearching){
+      setSearchQuery("")
+
+
+      const container = fileExplorerRef.current;
+      const target = document.getElementById(`${type}-${item.id}`);
+
+
+      container.scrollTo({ 
+        top: target.offsetTop - container.offsetTop,
+      behavior: "smooth",})
+
+   
+    }
+
     setSelectedItem({ type: type, data: item });
     if (type === "FILE") {
       setOpenFileId(item.id);
@@ -165,7 +193,8 @@ export default function FileExplorer({
 
   return (
     <div
-      className={`${styles.fileExplorer} ${!isExpanded ? styles.collapsed : ""}`}
+            ref = {fileExplorerRef}
+      className={`${styles.fileExplorer} ${!isExpanded ? styles.collapsed : ""}` }
     >
       {page.showExplorerToolBar && (
         <ExplorerToolBar
@@ -223,9 +252,8 @@ export default function FileExplorer({
               );
             }}
           >
-            {!isSearching &&
-              page.showFolders &&
-              sortedFolders.map((folder, index) => {
+            {page.showFolders &&
+              displayedFolders.map((folder, index) => {
                 return (
                   <FolderItem
                     key={folder.id}

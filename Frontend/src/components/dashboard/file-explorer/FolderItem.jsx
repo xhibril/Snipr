@@ -42,6 +42,7 @@ export default function FolderItem({
 
   return (
     <div
+        id={`FOLDER-${folder.id}`}
       className={styles.folderItem}
       onDragOver={(e) => e.preventDefault()}
       onDrop={(e) => {
