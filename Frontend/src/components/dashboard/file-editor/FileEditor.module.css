@@ -78,3 +78,36 @@
 .toggleTagsBtn {
   cursor: pointer;
 }
+
+
+
+
+.defaultMenu {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap:1rem;
+}
+
+
+.defaultMenuActions{
+  width: 10rem;
+  gap:.25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+
+.defaultMenu h1 {
+  width: 10rem;
+  margin:0;
+  text-align: start;
+}
+
+.newFile, .newFolder {
+color:blue;
+  align-items: center;
+  display: flex;
+  gap:.25rem;
+}

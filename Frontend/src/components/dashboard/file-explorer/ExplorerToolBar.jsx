@@ -19,7 +19,8 @@ export default function ExplorerToolBar({
   emptyRecycleBin,
 }) {
 
-  const [toggleResizeBtns, setToggleResizeBtns] = useState(false);
+
+ const [toggleResizeBtns, setToggleResizeBtns] = useState(false);
 
   useEffect(() => {
     const handleResize = () => {
@@ -41,10 +42,7 @@ export default function ExplorerToolBar({
       window.removeEventListener("resize", safeGuard);
     }
   });
-
-  useEffect(() => {
-    console.log(toggleResizeBtns);
-  });
+  
 
   return (
     <div className={styles.explorerActions}>

@@ -28,13 +28,6 @@ function App() {
     localStorage.setItem("theme", theme);
   }, [theme]);
 
-
-
-
-
-
-
-
   useEffect(() => {
     const handler = (e) => {
       if (e.ctrlKey && e.key.toLowerCase() === "s") {

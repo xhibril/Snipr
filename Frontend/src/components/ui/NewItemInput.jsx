@@ -41,7 +41,7 @@ export default function NewItem({
 
   return (
     <div>
-   <div className={global.fieldWrapper} style={{ marginTop: "0.5rem" }}>
+   <div className={global.fieldWrapper}>
       <form
         ref={formRef}
         className={styles.addFile}
@@ -66,7 +66,7 @@ export default function NewItem({
         />
       </form>
 
-              <button className={global.fieldBtn} type="submit">
+        <button className={global.fieldBtn} type="submit">
           <FiPlus className={global.fieldBtnIcon} />
         </button>
     </div>

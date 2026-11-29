@@ -29,7 +29,6 @@ export default function FileExplorer({
   const [toggleSearchFilter, setToggleSearchFilter] = useState(false);
   const [filterTags, setFilterTags] = useState([]);
   const [searchQuery, setSearchQuery] = useState("");
-  const [searchResults, setSearchResults] = useState([]);
   const [openFolders, setOpenFolders] = useState([]);
   const [copy, setCopy] = useState([]);
   const [editingTarget, setEditingTarget] = useState(null);
@@ -68,9 +67,16 @@ export default function FileExplorer({
       return sortedFiles;
     }
 
-    const filesToSearch = files.filter((file) => file.isDeleted === false);
+    const itemsToSearch = () => {
+      const filesToSearch = files.filter((file) => !file.isDeleted);
+      const foldersToSearch = folders.filter((folder) => !folder.isDeleted);
 
-    return SearchFiles(filesToSearch, searchQuery, filterTags);
+      return [...filesToSearch, ...foldersToSearch];
+    };
+
+    const result = itemsToSearch();
+
+    return SearchFiles(result, searchQuery, filterTags);
   }, [files, sortedFiles, isSearching, searchQuery, filterTags]);
 
   const {
@@ -158,7 +164,9 @@ export default function FileExplorer({
   }
 
   return (
-    <div className={`${styles.fileExplorer} ${ !isExpanded ? styles.collapsed : ""}`}>
+    <div
+      className={`${styles.fileExplorer} ${!isExpanded ? styles.collapsed : ""}`}
+    >
       {page.showExplorerToolBar && (
         <ExplorerToolBar
           creationType={creationType}

@@ -20,38 +20,17 @@ export default function SearchFiles(files, query, tags) {
 
 
 function finalizedFiles(files, query) {
-  const splitQuery = query.trim().toLowerCase().split(/\s+/);
 
-  const scoredFiles = files.map((file) => {
-    let score = 0;
+  const searchResults = files.map((file) => {
+    const isIncluded = file?.name.toLowerCase().includes(query.toLowerCase());
+    const score = query.length;
 
-    for (const word of splitQuery) {
-      const name = file?.name?.toLowerCase() || "";
+    return {file, isIncluded, score}
+  })
 
-      if (name === word) {
-        score += word.length;
-        continue;
-      }
 
-      let fileIndex = 0;
-
-      for (const c of word) {
-        const index = name.indexOf(c, fileIndex);
-
-        if (index === -1) {
-          break;
-        }
-
-        score++;
-        fileIndex = index + 1;
-      }
-    }
-
-    return { file, score };
-  });
-
-return scoredFiles
-  .filter((item) => item.score > 0)
+return searchResults
+  .filter((item) => item.isIncluded === true)
   .sort((a, b) => b.score - a.score)
   .map((item) => item.file);
 }
