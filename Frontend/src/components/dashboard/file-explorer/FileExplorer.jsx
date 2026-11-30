@@ -41,8 +41,7 @@ export default function FileExplorer({
   const nav = useNavigate();
   const page = PAGE_CONFIG[activePage] ?? PAGE_CONFIG.ALL;
 
-
-   const fileExplorerRef = useRef(null);
+  const fileExplorerRef = useRef(null);
   // compare two folders/files at a time
   // pinned = 1 gets placed before unpinned = 0
   const sortedFolders = useMemo(
@@ -86,9 +85,12 @@ export default function FileExplorer({
     return SearchFiles(result, searchQuery, filterTags);
   }, [files, sortedFiles, isSearching, searchQuery, filterTags]);
 
-
-  const displayedFolders = isSearching ?  displayedItems.filter((item) => item.type === "FOLDER") : sortedFolders;
-  const displayedFiles = isSearching ? displayedItems.filter((item) => item.type === "FILE") : sortedFiles;
+  const displayedFolders = isSearching
+    ? displayedItems.filter((item) => item.type === "FOLDER")
+    : sortedFolders;
+  const displayedFiles = isSearching
+    ? displayedItems.filter((item) => item.type === "FILE")
+    : sortedFiles;
 
   const {
     updateItemPinStatus,
@@ -150,27 +152,34 @@ export default function FileExplorer({
     });
   }
 
-
   function selectItem(item, type) {
-    // clear searching if opened when user clicks an item
-    if(isSearching){
-      setSearchQuery("")
+    if (isSearching) {
+      setSearchQuery("");
 
+      if (type === "FILE" && item.folderId) {
+        openFolder(item.folderId);
+      }
 
-      const container = fileExplorerRef.current;
-      const target = document.getElementById(`${type}-${item.id}`);
+      // let react finish updating before scrolling to item
+      // (timeout runs after this func finishes)
+      setTimeout(() => {
+        const target = document.getElementById(`${type}-${item.id}`);
+        const container = fileExplorerRef.current;
 
+        if (!target || !container) return;
 
-      container.scrollTo({ 
-        top: target.offsetTop - container.offsetTop,
-      behavior: "smooth",})
+        const top =
+          target.getBoundingClientRect().top -
+          container.getBoundingClientRect().top +
+          container.scrollTop;
 
-   
-    }
+        container.scrollTo({ top, behavior: "smooth" });
+      }, 0);
 
-    setSelectedItem({ type: type, data: item });
-    if (type === "FILE") {
-      setOpenFileId(item.id);
+      setSelectedItem({ type: type, data: item });
+      if (type === "FILE") {
+        setOpenFileId(item.id);
+      }
     }
   }
 
@@ -178,23 +187,24 @@ export default function FileExplorer({
     selectItem(item, type);
 
     if (type === "FOLDER") {
-      const index = sortedFolders.findIndex((folder) => folder.id === item.id);
-
-      // open folder if found
-      if (index !== -1) {
-        setOpenFolders((prev) =>
-          prev.includes(index) ? prev : [...prev, index],
-        );
-      }
+      openFolder(item.id);
     }
-
     setContextMenu(null);
+  }
+
+  function openFolder(id) {
+    const index = sortedFolders.findIndex((folder) => folder.id === id);
+
+    if (index !== -1) {
+      setOpenFolders((prev) =>
+        prev.includes(index) ? prev : [...prev, index],
+      );
+    }
   }
 
   return (
     <div
-            ref = {fileExplorerRef}
-      className={`${styles.fileExplorer} ${!isExpanded ? styles.collapsed : ""}` }
+      className={`${styles.fileExplorer} ${!isExpanded ? styles.collapsed : ""}`}
     >
       {page.showExplorerToolBar && (
         <ExplorerToolBar
@@ -227,6 +237,7 @@ export default function FileExplorer({
           )}
 
           <div
+            ref={fileExplorerRef}
             onContextMenu={(e) => {
               /*if file is clicked instead of panel stop the handler */
               if (e.target !== e.currentTarget) return;

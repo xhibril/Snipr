@@ -5,12 +5,11 @@
   background-color: var(--color-bg-explorer);
   color: var(--color-text);
   gap: .5rem;
-  overflow: scroll;
+
   padding: .35rem 0.75rem;
   overflow-y: auto;
 
   overflow-x: hidden;
-
 }
 
 
@@ -51,6 +50,7 @@
 }
 
 .snippetFiles {
+    overflow: scroll;
   height: 100%;
 
 }
