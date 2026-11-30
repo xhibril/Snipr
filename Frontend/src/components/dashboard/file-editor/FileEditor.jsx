@@ -169,7 +169,7 @@ export default function FileEditor({ setFiles, file, notify }) {
           />
 
           <div className={styles.fileTags}>
-            <div className={styles.toggleTags}>
+            <div className={styles.toggleTags} onClick={() => setToggleTags(!toggleTags)}>
               <div className={styles.toggleTagsInfo}>
                 <Tag className = {styles.tagsIcon}/>
                 <span> Tags ({draft?.tags?.length ?? 0})</span>
@@ -177,12 +177,10 @@ export default function FileEditor({ setFiles, file, notify }) {
 
               {toggleTags ? (
                 <ChevronUp
-                  onClick={() => setToggleTags(!toggleTags)}
                   className={styles.toggleTagsBtn}
                 />
               ) : (
                 <ChevronDown
-                  onClick={() => setToggleTags(!toggleTags)}
                   className={styles.toggleTagsBtn}
                 />
               )}

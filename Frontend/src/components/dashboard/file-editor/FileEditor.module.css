@@ -57,6 +57,7 @@
   padding: 0.5rem;
 
   border-radius: 0.25rem;
+  cursor: pointer;
 }
 
 .toggleTagsInfo {
@@ -74,11 +75,6 @@
 .toggleTagsBtn {
   width: 1.15rem;
 }
-
-.toggleTagsBtn {
-  cursor: pointer;
-}
-
 
 
 

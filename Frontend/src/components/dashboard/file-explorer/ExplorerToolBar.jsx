@@ -52,6 +52,7 @@ export default function ExplorerToolBar({
             <>
               <RiFolderAddLine
                 className={styles.action}
+                onMouseDown={(e) => e.stopPropagation()}
                 onClick={() => {
                   setCreationType((prev) => (prev === "FILE" ? null : "FILE"));
                 }}
@@ -59,6 +60,7 @@ export default function ExplorerToolBar({
 
               <RiFileAddLine
                 className={styles.action}
+                onMouseDown={(e) => e.stopPropagation()}
                 onClick={() => {
                   setCreationType((prev) =>
                     prev === "FOLDER" ? null : "FOLDER",

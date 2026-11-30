@@ -124,7 +124,7 @@ export default function FileExplorer({
     setOpenFileId(null);
   }, [activePage]);
 
-  // close context menu
+  //  closes context menu
   useEffect(() => {
     const closeMenu = () => {
       setEditingTarget(null);
@@ -138,6 +138,7 @@ export default function FileExplorer({
       document.removeEventListener("click", closeMenu);
     };
   }, [contextMenu]);
+
 
   function handleContextMenu(e, file, type) {
     e.preventDefault();
@@ -175,12 +176,12 @@ export default function FileExplorer({
 
         container.scrollTo({ top, behavior: "smooth" });
       }, 0);
+    }
 
       setSelectedItem({ type: type, data: item });
       if (type === "FILE") {
         setOpenFileId(item.id);
       }
-    }
   }
 
   function onOpen(item, type) {
@@ -253,14 +254,9 @@ export default function FileExplorer({
             onDrop={(e) => {
               const file = JSON.parse(e.dataTransfer.getData("file"));
 
-              moveSnippet(
-                {
-                  ...file,
-                  folderId: null,
-                },
-                file?.folderId,
-                null,
-              );
+
+              // move snippet outside of folder
+              moveSnippet( {...file,folderId: null}, file?.folderId, null);
             }}
           >
             {page.showFolders &&
@@ -321,6 +317,7 @@ export default function FileExplorer({
                 page={page}
               />
             )}
+
           </div>
 
           {contextMenu && (

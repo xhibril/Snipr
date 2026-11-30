@@ -5,10 +5,8 @@
   background-color: var(--color-bg-explorer);
   color: var(--color-text);
   gap: .5rem;
-
   padding: .35rem 0.75rem;
   overflow-y: auto;
-
   overflow-x: hidden;
 }
 
@@ -50,8 +48,10 @@
 }
 
 .snippetFiles {
-    overflow: scroll;
+    overflow-y: auto;
   height: 100%;
+  padding-right:.25rem;
+  padding-bottom:2rem;
 
 }
 
@@ -124,6 +124,9 @@
   gap: 0.5rem;
   display: flex;
   flex-direction: row;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .fileName,
@@ -134,6 +137,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  font-size:.9rem;
 }
 
 .daysRemaining {

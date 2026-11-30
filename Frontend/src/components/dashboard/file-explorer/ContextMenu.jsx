@@ -1,5 +1,5 @@
-import { useEffect } from "react";
 import styles from "./FileExplorer.module.css";
+import { useRef } from "react";
 
 export default function ContextMenu({
   x,
@@ -11,7 +11,6 @@ export default function ContextMenu({
   type,
   setSelectedItem,
   onOpen,
-  editingTarget,
   setEditingTarget,
   page,
   updatePinStatus,
@@ -20,139 +19,144 @@ export default function ContextMenu({
   pasteItem,
   copy,
   setCopy,
-  setPendingName,
+  setPendingName
 }) {
+
+  const isItem = type !== "PANEL";
+  const can = (action) => page.itemActions.includes(action);
+
+  // adjust menu if its outside of screen
+  const menuRef = useRef(null);
+
+  const menuHeight = menuRef.current?.offsetHeight || 0;
+
+  const adjustedY = y + menuHeight > window.innerHeight ? y - menuHeight : y;
+
+
+  // call funcs n close context menu
+  const close = (firstFn) => () => {
+    firstFn();
+    setContextMenu(null);
+  };
+
+  const startCreate = (kind) => {
+    setSelectedItem({
+      data: file,
+      type: kind,
+    });
+
+    setCreationType((prev) => (prev === kind ? null : kind));
+    setContextMenu(null);
+  };
+
+  const handlePaste = () => {
+    if (copy?.type === "FOLDER") pasteItem(copy.data, "FOLDER");
+    if (copy?.type === "FILE" && type === "PANEL") pasteItem(copy.data, "FILE");
+    if (copy?.type === "FILE" && type === "FOLDER") pasteItem(copy.data, "FILE", file?.id);
+  };
+
+  const groups = [
+    [
+      {
+        label: "Open",
+        show: isItem,
+        onClick: () => onOpen(file, type),
+      },
+    ],
+
+    [
+      {
+        label: "New File",
+        show: type !== "FILE",
+        onClick: () => startCreate("FILE"),
+      },
+      {
+        label: "New Folder",
+        show: type !== "FILE",
+        onClick: () => startCreate("FOLDER"),
+      },
+    ],
+
+    [
+      {
+        label: file?.isPinned ? "Unpin" : "Pin",
+        show: isItem && can("pin"),
+        onClick: () => updatePinStatus(file, type),
+      },
+      {
+        label: "Rename",
+        show: isItem && can("rename"),
+        onClick: () => {
+          setEditingTarget({
+            id: file.id,
+            type: type,
+          });
+
+          setPendingName(file.name);
+        },
+      },
+    ],
+
+    [
+      {
+        label: "Copy",
+        show: isItem && can("copy"),
+        onClick: () =>
+          setCopy({
+            data: file,
+            type: type,
+          }),
+      },
+
+      {
+        label: "Paste",
+        show: can("paste") && type !== "FILE",
+        onClick: handlePaste,
+      },
+    ],
+
+    [
+      {
+        label: "Delete",
+        show: isItem && can("delete"),
+        onClick: () => onDelete(file, type),
+        danger: true
+      },
+
+      {
+        label: "Recover",
+        show: isItem && can("recover"),
+        onClick: () => onRecover(file, type),
+      },
+    ],
+  ]
+    .map((group) => group.filter((item) => item.show))
+    .filter((group) => group.length > 0);
+
   return (
     <div
+    ref = {menuRef}
       className={styles.contextMenu}
       style={{
         position: "fixed",
         left: x,
-        top: y,
+        top: adjustedY,
       }}
       onClick={(e) => e.stopPropagation()}
     >
-      {type !== "FILE" && (
-        <>
-          <button
-            onClick={() => {
-              setSelectedItem({
-                data: file,
-                type: type,
-              });
-              setCreationType((prev) => (prev === "FILE" ? null : "FILE"));
-              setContextMenu(null);
-            }}
-          >
-            New file
-          </button>
-
-          <button
-            onClick={() => {
-              setSelectedItem({
-                data: file,
-                type: type,
-              });
-
-              setCreationType((prev) => (prev === "FOLDER" ? null : "FOLDER"));
-              setContextMenu(null);
-            }}
-          >
-            New folder
-          </button>
-        </>
-      )}
-
-      {type !== "PANEL" && (
-        <>
-          <button onClick={() => onOpen(file, type)}>Open</button>
-
-          {page.itemActions.includes("pin") && (
+      {groups.map((group, i) => (
+        <div className={styles.menuGroup} key={i}>
+          {group.map((item) => (
             <button
-              onClick={() => {
-                updatePinStatus(file, type);
-                setContextMenu(null);
-              }}
+              className={`${styles.menuItem} ${item.danger ? styles.danger : undefined}`}
+              onClick={close(item.onClick)}
+              key={item.label}
             >
-              {file?.isPinned ? "Unpin" : "Pin"}
+              {item.label}
             </button>
-          )}
-
-          {page.itemActions.includes("rename") && (
-            <button
-              onClick={() => {
-                setEditingTarget({
-                  id: file.id,
-                  type: "FILE",
-                });
-
-                setPendingName(file.name);
-
-                setContextMenu(null);
-              }}
-            >
-              Rename
-            </button>
-          )}
-
-          {page.itemActions.includes("delete") && (
-            <button
-              onClick={() => {
-                onDelete(file, type);
-                setContextMenu(null);
-              }}
-            >
-              Delete
-            </button>
-          )}
-
-          {page.itemActions.includes("recover") && (
-            <button
-              onClick={() => {
-                onRecover(file, type);
-                setContextMenu(null);
-              }}
-            >
-              Recover
-            </button>
-          )}
-
-          {page.itemActions.includes("copy") && (
-            <button
-              onClick={() =>
-                setCopy({
-                  data: file,
-                  type: type,
-                })
-              }
-            >
-              Copy
-            </button>
-          )}
-        </>
-      )}
-
-      {/*allow copy to appear in panel n folder, not file */}
-      {page.itemActions.includes("paste") &&
-        (type === "FOLDER" || type === "PANEL") && (
-          <button
-            onClick={() => {
-              if (copy?.type === "FOLDER") {
-                pasteItem(copy?.data, "FOLDER");
-              }
-
-              if (copy?.type === "FILE" && type === "PANEL") {
-                pasteItem(copy?.data, "FILE");
-              }
-
-              if (copy?.type === "FILE" && type === "FOLDER") {
-                pasteItem(copy?.data, "FILE", file?.id);
-              }
-            }}
-          >
-            Paste
-          </button>
-        )}
+          ))}
+        </div>
+      ))}
     </div>
   );
 }
