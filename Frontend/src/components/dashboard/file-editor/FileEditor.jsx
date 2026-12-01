@@ -1,16 +1,17 @@
 import styles from "./FileEditor.module.css";
-import { FiPlus, FiX, FiMinus } from "react-icons/fi";
 import { useState, useEffect, useRef } from "react";
 import apiFetch from "../../utils/Api";
 import { ValidateInput } from "../../utils/Validation";
 import { useNavigate } from "react-router-dom";
 import TagInput from "../../ui/TagInput";
 import { Tag } from "lucide-react";
-import { ChevronDown, ChevronUp } from "lucide-react";
+import { ChevronDown, ChevronUp, Save, CircleDot } from "lucide-react";
 
-export default function FileEditor({ setFiles, file, notify }) {
+export default function FileEditor({ setFiles, file, notify, page }) {
   const [isLoading, setIsLoading] = useState(false);
   const [toggleTags, setToggleTags] = useState(false);
+  const readOnlyMode = page === "DELETED";
+
   const nav = useNavigate();
 
   const [draft, setDraft] = useState({
@@ -162,6 +163,7 @@ export default function FileEditor({ setFiles, file, notify }) {
       >
         <div className={styles.fileInfo}>
           <input
+            disabled={readOnlyMode}
             type="text"
             className={styles.fileTitle}
             value={draft.title}
@@ -169,31 +171,36 @@ export default function FileEditor({ setFiles, file, notify }) {
           />
 
           <div className={styles.fileTags}>
-            <div className={styles.toggleTags} onClick={() => setToggleTags(!toggleTags)}>
+            <div
+              className={styles.toggleTags}
+              onClick={() => setToggleTags(!toggleTags)}
+            >
               <div className={styles.toggleTagsInfo}>
-                <Tag className = {styles.tagsIcon}/>
+                <Tag className={styles.tagsIcon} />
                 <span> Tags ({draft?.tags?.length ?? 0})</span>
               </div>
 
               {toggleTags ? (
-                <ChevronUp
-                  className={styles.toggleTagsBtn}
-                />
+                <ChevronUp className={styles.toggleTagsBtn} />
               ) : (
-                <ChevronDown
-                  className={styles.toggleTagsBtn}
-                />
+                <ChevronDown className={styles.toggleTagsBtn} />
               )}
             </div>
 
             {toggleTags && (
-              <TagInput tags={draft?.tags} onChange={setDraft} maxTags={5} />
+              <TagInput
+                tags={draft?.tags}
+                onChange={setDraft}
+                maxTags={5}
+                readOnlyMode={readOnlyMode}
+              />
             )}
           </div>
         </div>
 
         <textarea
           className={styles.fileContent}
+          disabled={readOnlyMode}
           value={draft.body}
           onChange={(e) => setDraft({ ...draft, body: e.target.value })}
         >
@@ -201,20 +208,29 @@ export default function FileEditor({ setFiles, file, notify }) {
         </textarea>
 
         {dirty && (
-          <div className={styles.saveContainer}>
-            <p className={styles.saveStatus}>Unsaved changes</p>
-            <button
-              className={styles.saveBtn}
-              onClick={() => {
-                const snippet = {
-                  ...file,
-                  ...draft,
-                };
-                updateSnippet(snippet);
-              }}
-            >
-              Save
-            </button>
+          <div className={styles.save}>
+            <div className={styles.saveContainer}>
+              <div className={styles.saveStatus}>
+                <CircleDot className={styles.statusIcon} />
+                <span className={styles.status}>Unsaved changes</span>
+              </div>
+
+  <span className={styles.divider}></span>
+  
+              <button
+                className={styles.saveBtn}
+                onClick={() => {
+                  const snippet = {
+                    ...file,
+                    ...draft,
+                  };
+                  updateSnippet(snippet);
+                }}
+              >
+                <Save className = {styles.saveBtnIcon}/>
+                Save
+              </button>
+            </div>
           </div>
         )}
       </div>

@@ -1,12 +1,10 @@
 import { useState } from "react";
 import { FiPlus, FiX } from "react-icons/fi";
 import global from "../../css/Global.module.css";
-export default function TagInput({
-  tags,
-  maxTags,
-  onChange,
-}) {
+export default function TagInput({ tags, maxTags, onChange, readOnlyMode }) {
   const [input, setInput] = useState("");
+
+
 
   function addTag() {
     const tag = input.trim();
@@ -42,19 +40,21 @@ export default function TagInput({
           addTag();
         }}
       >
-        <div className={global.fieldWrapper}>
-          <input
-            type="text"
-            className={global.field}
-            placeholder="Add tag"
-            onChange={(e) => setInput(e.target.value)}
-            value={input}
-          />
+        {!readOnlyMode && (
+          <div className={global.fieldWrapper}>
+            <input
+              type="text"
+              className={global.field}
+              placeholder="Add tag"
+              onChange={(e) => setInput(e.target.value)}
+              value={input}
+            />
 
-          <button className={global.fieldBtn} type="submit">
-            <FiPlus className={global.fieldBtnIcon} />
-          </button>
-        </div>
+            <button className={global.fieldBtn} type="submit">
+              <FiPlus className={global.fieldBtnIcon} />
+            </button>
+          </div>
+        )}
       </form>
 
       <div className={global.tags}>
@@ -62,10 +62,12 @@ export default function TagInput({
           <div className={global.tagItem} key={index}>
             <span>{tag}</span>
 
-            <FiX
-              className={global.removeTag}
-              onClick={() => removeTag(index)}
-            />
+            {!readOnlyMode && (
+              <FiX
+                className={global.removeTag}
+                onClick={() => removeTag(index)}
+              />
+            )}
           </div>
         ))}
       </div>

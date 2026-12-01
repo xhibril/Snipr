@@ -32,7 +32,7 @@ export default function SearchBar({
       </div>
 
       { toggleSearchFilter && (
-        <TagInput onChange={setFilterTags} tags = {filterTags}/>
+        <TagInput onChange={setFilterTags} tags = {filterTags} readOnlyMode={false}/>
       )}
 
       {filterTags.length > 0 && (

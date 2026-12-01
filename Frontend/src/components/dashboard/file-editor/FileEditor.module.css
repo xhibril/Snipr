@@ -8,10 +8,11 @@
   display: flex;
   flex-direction: row;
   justify-content: space-between;
-  padding: 1rem;
+  padding: 1.5rem 1rem;
   align-items: flex-start;
   gap: 5rem;
-  height: 10rem;
+
+  height: auto;
 }
 
 .fileTitle {
@@ -21,8 +22,9 @@
   flex: 1;
   font-size: 1.5rem;
   font-weight: bold;
-  align-self: center;
+
 }
+
 
 .fileContent {
   display: flex;
@@ -45,7 +47,13 @@
   width: 15rem;
   gap: 0.5rem;
   border-radius: 0.25rem;
-  padding: 0.5rem 1rem;
+padding: 0 1rem;
+
+}
+
+
+.fileTitle, .fileTags {
+  padding-top:.5rem;
 }
 
 .toggleTags {
@@ -106,4 +114,75 @@ color:blue;
   align-items: center;
   display: flex;
   gap:.25rem;
+}
+
+
+.save {
+
+    padding:.5rem;
+  display: flex;
+  flex-direction: row;
+
+  justify-content: flex-end;
+
+
+ 
+}
+
+.saveContainer {
+
+    align-items: center;
+      padding:.5rem;
+      border-radius: .25rem;
+  display: flex;
+  flex-direction: row;
+ gap:.75rem;
+  justify-content: center;
+
+}
+
+
+
+.saveStatus{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap:.25rem;
+
+}
+
+.statusIcon {
+  width: 1rem;
+  color: #f5b942;
+}
+
+.status {
+  font-size: .95rem;
+}
+
+
+.saveBtn {
+display: flex;
+align-items: center;
+gap:.25rem;
+border:none;
+background-color: none;
+text-align: center;
+background-color: var(--color-text);
+color:var(--color-bg);
+border-radius: .5rem;
+cursor: pointer;
+padding:.25rem .5rem;
+}
+
+.saveBtnIcon {
+  width: 1.15rem;
+
+}
+
+
+.divider {
+  width: .5px;
+  height: 26px;
+  background:var(--color-border-secondary);
 }

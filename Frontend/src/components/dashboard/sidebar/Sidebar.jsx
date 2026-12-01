@@ -43,14 +43,6 @@ export default function Sidebar({
           {toggleSideBar && <p className={styles.navLabel}>My Files</p>}
         </button>
 
-        <button
-          className={styles.navItem}
-          onClick={() => setActivePage("SHARED")}
-        >
-          <FiShare2 className={styles.navIcon} />
-
-          {toggleSideBar && <p className={styles.navLabel}>Shared Files</p>}
-        </button>
 
         <button
           className={styles.navItem}

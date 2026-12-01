@@ -22,7 +22,6 @@ export default function Dashboard({ notify, auth, setAuth, theme, setTheme }) {
 
   const endpoint = {
     ALL: "?view=ALL",
-    SHARED: "?view=SHARED",
     PINNED: "?view=PINNED",
     DELETED: "?view=DELETED",
   };
@@ -88,7 +87,10 @@ export default function Dashboard({ notify, auth, setAuth, theme, setTheme }) {
 
 
         {openFile ? 
-        <FileEditor notify={notify} file = {openFile} setFiles={setFiles} key = {openFile?.id}/>  :
+        <FileEditor notify={notify} file = {openFile} 
+        setFiles={setFiles} 
+        key = {openFile?.id}
+        page = {activePage}/>  :
         <DefaultMenu setCreationType = {setCreationType}/>}
       </div>
     

@@ -3,6 +3,7 @@ const UPPERCASE_LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const LETTERS = LOWERCASE_LETTERS + UPPERCASE_LETTERS;
 const DIGITS = "0123456789";
 
+
 const ALLOWED_CHARACTERS_BY_TYPE = {
   GENERAL: `${LETTERS}${DIGITS}.!?() `,
 
@@ -12,7 +13,7 @@ const ALLOWED_CHARACTERS_BY_TYPE = {
 
   USERNAME: `${LETTERS}${DIGITS}_.`,
 
-  TAG: `${LETTERS}`,
+  TAG: `${LETTERS} -`,
 };
 
 export function ValidateInput(input, type) {

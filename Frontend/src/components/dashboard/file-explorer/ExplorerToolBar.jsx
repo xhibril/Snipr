@@ -2,7 +2,6 @@ import styles from "./FileExplorer.module.css";
 import { FiTrash, FiStar, FiShare2 } from "react-icons/fi";
 import { RiFolderAddLine, RiFileAddLine } from "react-icons/ri";
 import { ChevronsLeft, ChevronsRight } from "lucide-react";
-import { useSearchParams } from "react-router-dom";
 import { useState, useEffect } from "react";
 
 export default function ExplorerToolBar({
@@ -90,9 +89,6 @@ export default function ExplorerToolBar({
             />
           )}
 
-          {page.itemActions.includes("share") && (
-            <FiShare2 className={styles.action} />
-          )}
         </div>
       )}
 

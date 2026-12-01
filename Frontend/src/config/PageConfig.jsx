@@ -7,14 +7,6 @@ export const PAGE_CONFIG = {
     deleteMode: "trash",
   },
 
-  SHARED: {
-    showFolders: true,
-    showSearch: true,
-    showExplorerToolBar: false,
-    itemActions: ["TO COMPLETE LATER"],
-    deleteMode: null,
-  },
-
   PINNED: {
     showFolders: true,
     showSearch: true,
