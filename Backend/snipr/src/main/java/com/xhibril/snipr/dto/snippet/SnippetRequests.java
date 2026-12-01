@@ -34,7 +34,10 @@ public class SnippetRequests {
             @Size(max = 120, message = "File title cannot be more than 120 characters") String title,
             @Size(max = 100000, message = "File body limit exceeded") String body,
             List<@NotBlank(message = "Enter a tag name")
-                        @Pattern(regexp = "[A-Za-z]+", message = "Enter a valid tag") String> tags
+            @Pattern(
+                    regexp = "^[A-Za-z -]+$",
+                    message = "Enter a valid tag"
+            ) String> tags
 
     ) {}
 

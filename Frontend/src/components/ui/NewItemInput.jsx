@@ -35,13 +35,14 @@ export default function NewItem({
     };
   }, [creationType]);
 
+  
   if (!creationType || !page.itemActions.includes("create")) {
     return null;
   }
 
   return (
     <div>
-   <div className={global.fieldWrapper}>
+   <div className={global.fieldWrapper} style = {{marginTop: ".5rem"}}>
       <form
         ref={formRef}
         className={styles.addFile}

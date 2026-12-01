@@ -1,5 +1,17 @@
 import styles from "./FileExplorer.module.css";
 import { useRef } from "react";
+import {
+  FolderOpen,
+  FilePlus2,
+  FolderPlus,
+  Pin,
+  PinOff,
+  Pencil,
+  Copy,
+  ClipboardPaste,
+  Trash2,
+  RotateCcw,
+} from "lucide-react";
 
 export default function ContextMenu({
   x,
@@ -42,11 +54,12 @@ export default function ContextMenu({
   const startCreate = (kind) => {
     setSelectedItem({
       data: file,
-      type: kind,
+      type: type,
     });
 
-    setCreationType((prev) => (prev === kind ? null : kind));
-    setContextMenu(null);
+  setCreationType((prev) => (prev === kind ? null : kind));
+  setContextMenu(null);
+      
   };
 
   const handlePaste = () => {
@@ -59,6 +72,7 @@ export default function ContextMenu({
     [
       {
         label: "Open",
+        icon: <FolderOpen size = {16}/>,
         show: isItem,
         onClick: () => onOpen(file, type),
       },
@@ -67,12 +81,14 @@ export default function ContextMenu({
     [
       {
         label: "New File",
-        show: type !== "FILE",
+        show: type !== "FILE" && can("create"),
+        icon: <FilePlus2 size = {16}/>,
         onClick: () => startCreate("FILE"),
       },
       {
         label: "New Folder",
-        show: type !== "FILE",
+        show: type !== "FILE" && can("create"),
+        icon: <FolderPlus size = {16}/>,
         onClick: () => startCreate("FOLDER"),
       },
     ],
@@ -81,10 +97,12 @@ export default function ContextMenu({
       {
         label: file?.isPinned ? "Unpin" : "Pin",
         show: isItem && can("pin"),
+        icon: file?.isPinned ? <PinOff size = {16}/> : <Pin size = {16}/>,
         onClick: () => updatePinStatus(file, type),
       },
       {
         label: "Rename",
+        icon: <Pencil size = {16}/>,
         show: isItem && can("rename"),
         onClick: () => {
           setEditingTarget({
@@ -100,6 +118,7 @@ export default function ContextMenu({
     [
       {
         label: "Copy",
+        icon: <Copy size = {16}/>,
         show: isItem && can("copy"),
         onClick: () =>
           setCopy({
@@ -110,6 +129,7 @@ export default function ContextMenu({
 
       {
         label: "Paste",
+        icon: <ClipboardPaste size = {16}/>,
         show: can("paste") && type !== "FILE",
         onClick: handlePaste,
       },
@@ -118,6 +138,7 @@ export default function ContextMenu({
     [
       {
         label: "Delete",
+        icon: <Trash2 size = {16}/>,
         show: isItem && can("delete"),
         onClick: () => onDelete(file, type),
         danger: true
@@ -125,6 +146,7 @@ export default function ContextMenu({
 
       {
         label: "Recover",
+        icon: <RotateCcw size = {16}/>,
         show: isItem && can("recover"),
         onClick: () => onRecover(file, type),
       },
@@ -144,6 +166,7 @@ export default function ContextMenu({
       }}
       onClick={(e) => e.stopPropagation()}
     >
+      <div className = {styles.menuGroupContainer}>
       {groups.map((group, i) => (
         <div className={styles.menuGroup} key={i}>
           {group.map((item) => (
@@ -152,11 +175,15 @@ export default function ContextMenu({
               onClick={close(item.onClick)}
               key={item.label}
             >
+
+
+              {item.icon}
               {item.label}
             </button>
           ))}
         </div>
       ))}
+      </div>
     </div>
   );
 }

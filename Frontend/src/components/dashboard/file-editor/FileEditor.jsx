@@ -5,7 +5,14 @@ import { ValidateInput } from "../../utils/Validation";
 import { useNavigate } from "react-router-dom";
 import TagInput from "../../ui/TagInput";
 import { Tag } from "lucide-react";
-import { ChevronDown, ChevronUp, Save, CircleDot } from "lucide-react";
+import {
+  ChevronDown,
+  ChevronUp,
+  Save,
+  CircleDot,
+  Download,
+  Copy,
+} from "lucide-react";
 
 export default function FileEditor({ setFiles, file, notify, page }) {
   const [isLoading, setIsLoading] = useState(false);
@@ -170,7 +177,7 @@ export default function FileEditor({ setFiles, file, notify, page }) {
             onChange={(e) => setDraft({ ...draft, title: e.target.value })}
           />
 
-          <div className={styles.fileTags}>
+          <div className={styles.fileActions}>
             <div
               className={styles.toggleTags}
               onClick={() => setToggleTags(!toggleTags)}
@@ -195,7 +202,22 @@ export default function FileEditor({ setFiles, file, notify, page }) {
                 readOnlyMode={readOnlyMode}
               />
             )}
+
+
+               <div className={styles.fileUtilities}>
+            <button className={styles.action}>
+              <Copy  className = {styles.actionIcon}/>
+              Copy
+            </button>
+
+            <button className={styles.action}>
+              <Download  className = {styles.actionIcon}/>
+              Download
+            </button>
           </div>
+          </div>
+
+       
         </div>
 
         <textarea
@@ -208,29 +230,27 @@ export default function FileEditor({ setFiles, file, notify, page }) {
         </textarea>
 
         {dirty && (
-          <div className={styles.save}>
-            <div className={styles.saveContainer}>
-              <div className={styles.saveStatus}>
-                <CircleDot className={styles.statusIcon} />
-                <span className={styles.status}>Unsaved changes</span>
-              </div>
-
-  <span className={styles.divider}></span>
-  
-              <button
-                className={styles.saveBtn}
-                onClick={() => {
-                  const snippet = {
-                    ...file,
-                    ...draft,
-                  };
-                  updateSnippet(snippet);
-                }}
-              >
-                <Save className = {styles.saveBtnIcon}/>
-                Save
-              </button>
+          <div className={styles.saveContainer}>
+            <div className={styles.saveStatus}>
+              <CircleDot className={styles.statusIcon} />
+              <span className={styles.status}>Unsaved changes</span>
             </div>
+
+            <span className={styles.divider}></span>
+
+            <button
+              className={styles.saveBtn}
+              onClick={() => {
+                const snippet = {
+                  ...file,
+                  ...draft,
+                };
+                updateSnippet(snippet);
+              }}
+            >
+              <Save className={styles.saveBtnIcon} />
+              Save
+            </button>
           </div>
         )}
       </div>

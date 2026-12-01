@@ -4,12 +4,11 @@
   width: 15rem;
   background-color: var(--color-bg-explorer);
   color: var(--color-text);
-  gap: .5rem;
-  padding: .35rem 0.75rem;
+  gap: 0.5rem;
+  padding: 0.35rem 0.75rem;
   overflow-y: auto;
   overflow-x: hidden;
 }
-
 
 .fileExplorer.collapsed {
   width: fit-content;
@@ -23,38 +22,36 @@
   justify-content: center;
   align-items: center;
   height: 2rem;
+  gap:1rem;
+
 }
 
-.persistentActions, .conditionalActions {
+.persistentActions,
+.conditionalActions {
   display: flex;
 }
 
 .persistentActions {
-  gap:.25rem;
-  z-index:10;
+  gap: 0.35rem;
+  z-index: 10;
 }
-
 
 .conditionalActions {
-  z-index:11;
+  z-index: 11;
 }
 
-
-
-
 .action {
-  font-size: 1.2rem;
+
+  width: 1.15rem;
   cursor: pointer;
 }
 
 .snippetFiles {
-    overflow-y: auto;
+  overflow-y: auto;
   height: 100%;
-  padding-right:.25rem;
-  padding-bottom:2rem;
-
+  padding-right: 0.25rem;
+  padding-bottom: 2rem;
 }
-
 
 /* search bar*/
 .search {
@@ -62,8 +59,6 @@
   flex-direction: column;
   gap: 0.5rem;
 }
-
-
 
 .selectedTagsActions {
   display: flex;
@@ -82,7 +77,6 @@
   border: none;
   background-color: transparent;
 }
-
 
 /* files n folder */
 .folderItem {
@@ -137,7 +131,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size:.9rem;
+  font-size: 0.9rem;
 }
 
 .daysRemaining {
@@ -146,16 +140,47 @@
   gap: 4px;
 }
 
+.menuGroupContainer {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg);
 
+  align-items: flex-start;
+  justify-content: flex-start;
+  border-radius: 0.25rem;
+}
 
+.menuGroup {
+  width: 100%;
+  padding: 0.5rem;
+}
 
+.menuItem {
+  background-color: transparent;
+  display: flex;
 
-@media(max-width: 600px){
+  align-items: center;
+
+  gap: 0.5rem;
+  border: none;
+  cursor: pointer;
+
+  padding: 0.2rem 5rem .2rem 0.75rem;
+
+  width: 100%;
+}
+
+.menuItem:hover {
+  background-color: var(--color-hover-secondary);
+}
+
+.danger {
+  color: var(--color-warning);
+}
+
+@media (max-width: 600px) {
   .explorerActions {
-   justify-content: flex-start;
-   justify-content: space-between;
+    justify-content: flex-start;
+    justify-content: space-between;
   }
-
-
-
 }

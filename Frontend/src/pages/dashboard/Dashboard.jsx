@@ -64,7 +64,7 @@ export default function Dashboard({ notify, auth, setAuth, theme, setTheme }) {
   }
 
   return (
-    <div className={styles.mainContainer}>
+    <div className={styles.mainContainer} onContextMenu={(e) => e.preventDefault()}>
      
         <Sidebar setActivePage={setActivePage} auth = {auth} notify = {notify} theme = {theme} setTheme = {setTheme}
         setAuth={setAuth} />

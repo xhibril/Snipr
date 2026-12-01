@@ -4,6 +4,17 @@ import { RiFolderAddLine, RiFileAddLine } from "react-icons/ri";
 import { ChevronsLeft, ChevronsRight } from "lucide-react";
 import { useState, useEffect } from "react";
 
+
+
+
+import {
+  FilePlus2,
+  FolderPlus,
+  Pin,
+  Trash2,
+  CircleX,
+} from "lucide-react";
+
 export default function ExplorerToolBar({
   creationType,
   setCreationType,
@@ -49,7 +60,7 @@ export default function ExplorerToolBar({
         <div className = {styles.persistentActions}>
           {page.itemActions.includes("create") && (
             <>
-              <RiFolderAddLine
+              <FilePlus2
                 className={styles.action}
                 onMouseDown={(e) => e.stopPropagation()}
                 onClick={() => {
@@ -57,7 +68,7 @@ export default function ExplorerToolBar({
                 }}
               />
 
-              <RiFileAddLine
+              <FolderPlus
                 className={styles.action}
                 onMouseDown={(e) => e.stopPropagation()}
                 onClick={() => {
@@ -70,18 +81,18 @@ export default function ExplorerToolBar({
           )}
 
           {page.itemActions.includes("delete") && (
-            <FiTrash className={styles.action} onClick={deleteItem} />
+            <Trash2 className={styles.action} onClick={deleteItem} />
           )}
 
           {page.deleteMode === "permanent" && (
             <div onClick={emptyRecycleBin}>
-              <FiTrash className={styles.action} />
-              Empty recycle bin
+              <CircleX className={styles.action} />
+            
             </div>
           )}
 
           {page.itemActions.includes("pin") && (
-            <FiStar
+            <Pin
               className={styles.action}
               onClick={() =>
                 updateItemPinStatus(selectedItem?.data, selectedItem?.type)
