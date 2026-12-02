@@ -4,23 +4,14 @@ import { RiFolderAddLine, RiFileAddLine } from "react-icons/ri";
 import { ChevronsLeft, ChevronsRight } from "lucide-react";
 import { useState, useEffect } from "react";
 
-
-
-
-import {
-  FilePlus2,
-  FolderPlus,
-  Pin,
-  Trash2,
-  CircleX,
-} from "lucide-react";
+import { FilePlus2, FolderPlus, Pin, Trash2, CircleX } from "lucide-react";
 
 export default function ExplorerToolBar({
   creationType,
   setCreationType,
   deleteItem,
   updateItemPinStatus,
-  isExpanded, 
+  isExpanded,
   setIsExpanded,
 
   selectedItem,
@@ -28,36 +19,10 @@ export default function ExplorerToolBar({
   page,
   emptyRecycleBin,
 }) {
-
-
- const [toggleResizeBtns, setToggleResizeBtns] = useState(false);
-
-  useEffect(() => {
-    const handleResize = () => {
-      setToggleResizeBtns(window.innerWidth < 600);
-    };
-
-
-    const safeGuard = () => {
-      if(!isExpanded && window.innerWidth > 600){
-      setIsExpanded(true);
-      }
-  }
-
-    window.addEventListener("resize", handleResize);
-    window.addEventListener("resize", safeGuard);
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-      window.removeEventListener("resize", safeGuard);
-    }
-  });
-  
-
   return (
-    <div className={styles.explorerActions}>
+    <div className={styles.explorer}>
       {isExpanded && (
-        <div className = {styles.persistentActions}>
+        <div className={styles.explorerActions}>
           {page.itemActions.includes("create") && (
             <>
               <FilePlus2
@@ -87,7 +52,6 @@ export default function ExplorerToolBar({
           {page.deleteMode === "permanent" && (
             <div onClick={emptyRecycleBin}>
               <CircleX className={styles.action} />
-            
             </div>
           )}
 
@@ -99,28 +63,19 @@ export default function ExplorerToolBar({
               }
             />
           )}
-
         </div>
       )}
 
-
-      {toggleResizeBtns && (
-        <div className = {styles.conditionalActions}>
-          {isExpanded ? (
-            <ChevronsLeft
-              className={styles.action}
-
-              onClick={() => 
-                setIsExpanded(!isExpanded)}
-  
-            />
-          ) : (
-            <ChevronsRight
-              className={styles.action}
-              onClick={() => setIsExpanded(!isExpanded)}
-            />
-          )}
-        </div>
+      {isExpanded ? (
+        <ChevronsLeft
+          className={styles.action}
+          onClick={() => setIsExpanded(!isExpanded)}
+        />
+      ) : (
+        <ChevronsRight
+          className={styles.action}
+          onClick={() => setIsExpanded(!isExpanded)}
+        />
       )}
     </div>
   );

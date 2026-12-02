@@ -53,6 +53,7 @@ export default function FileEditor({ setFiles, file, notify, page }) {
 
   // auto save
   useEffect(() => {
+    return;
     if (!dirty) return;
 
     const timer = setTimeout(() => {
@@ -169,7 +170,7 @@ export default function FileEditor({ setFiles, file, notify, page }) {
         }}
       >
         <div className={styles.fileInfo}>
-          <input
+          <textarea
             disabled={readOnlyMode}
             type="text"
             className={styles.fileTitle}
@@ -178,6 +179,7 @@ export default function FileEditor({ setFiles, file, notify, page }) {
           />
 
           <div className={styles.fileActions}>
+            
             <div
               className={styles.toggleTags}
               onClick={() => setToggleTags(!toggleTags)}
@@ -192,10 +194,12 @@ export default function FileEditor({ setFiles, file, notify, page }) {
               ) : (
                 <ChevronDown className={styles.toggleTagsBtn} />
               )}
+              
             </div>
 
+            
             {toggleTags && (
-              <TagInput
+              <TagInput className = {styles.tagInput}
                 tags={draft?.tags}
                 onChange={setDraft}
                 maxTags={5}
@@ -204,20 +208,18 @@ export default function FileEditor({ setFiles, file, notify, page }) {
             )}
 
 
-               <div className={styles.fileUtilities}>
-            <button className={styles.action}>
-              <Copy  className = {styles.actionIcon}/>
-              Copy
-            </button>
+            <div className={styles.fileUtilities}>
+              <button className={styles.action}>
+                <Copy className={styles.actionIcon} />
+                Copy
+              </button>
 
-            <button className={styles.action}>
-              <Download  className = {styles.actionIcon}/>
-              Download
-            </button>
+              <button className={styles.action}>
+                <Download className={styles.actionIcon} />
+                Download
+              </button>
+            </div>
           </div>
-          </div>
-
-       
         </div>
 
         <textarea
@@ -249,7 +251,7 @@ export default function FileEditor({ setFiles, file, notify, page }) {
               }}
             >
               <Save className={styles.saveBtnIcon} />
-              Save
+              <span className={styles.saveBtnText}>Save</span>
             </button>
           </div>
         )}

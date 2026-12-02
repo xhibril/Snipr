@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { FiPlus, FiX } from "react-icons/fi";
 import global from "../../css/Global.module.css";
-export default function TagInput({ tags, maxTags, onChange, readOnlyMode }) {
+export default function TagInput({ tags, maxTags, onChange, readOnlyMode, className }) {
   const [input, setInput] = useState("");
 
 
@@ -31,7 +31,7 @@ export default function TagInput({ tags, maxTags, onChange, readOnlyMode }) {
   }
 
   return (
-    <div className={global.tagsContainer}>
+    <div className={`${global.tagsContainer} ${className || ""}`}>
       <form
         className={global.tagForm}
         onSubmit={(e) => {

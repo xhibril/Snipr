@@ -86,11 +86,6 @@ max-width: 5rem;
 
 
 @media (max-width: 768px){
-.toggleSiderBarBtn {
-  pointer-events: auto;
-  opacity: 1;
-}
-
 
 .navItem {
   justify-content: center;
