@@ -59,7 +59,8 @@ export default function FolderItem({
       }}
     >
       <div
-        className={styles.folderHeader}
+        className={`${styles.folderHeader} ${selectedItem?.data.id === folder.id ? 
+          styles.selectedItem : ""}`}
         onClick={() => {
           selectItem(folder, "FOLDER");
 

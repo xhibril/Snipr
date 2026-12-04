@@ -14,6 +14,11 @@ import {
   Copy,
 } from "lucide-react";
 
+
+const copyText = (text) => {
+  navigator.clipboard.writeText(text);
+};
+
 export default function FileEditor({ setFiles, file, notify, page }) {
   const [isLoading, setIsLoading] = useState(false);
   const [toggleTags, setToggleTags] = useState(false);
@@ -208,17 +213,13 @@ export default function FileEditor({ setFiles, file, notify, page }) {
             )}
 
 
-            <div className={styles.fileUtilities}>
+   
               <button className={styles.action}>
-                <Copy className={styles.actionIcon} />
+                <Copy className={styles.actionIcon} onClick={() => {
+                  copyText(file?.body)}} />
                 Copy
               </button>
-
-              <button className={styles.action}>
-                <Download className={styles.actionIcon} />
-                Download
-              </button>
-            </div>
+          
           </div>
         </div>
 
@@ -234,7 +235,6 @@ export default function FileEditor({ setFiles, file, notify, page }) {
         {dirty && (
           <div className={styles.saveContainer}>
             <div className={styles.saveStatus}>
-              <CircleDot className={styles.statusIcon} />
               <span className={styles.status}>Unsaved changes</span>
             </div>
 

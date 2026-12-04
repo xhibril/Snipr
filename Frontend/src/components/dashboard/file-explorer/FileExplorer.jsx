@@ -182,6 +182,12 @@ export default function FileExplorer({
       if (type === "FILE") {
         setOpenFileId(item.id);
       }
+
+
+      if(window.innerWidth <= 480) {
+        setIsExpanded(false);
+      }
+
   }
 
   function onOpen(item, type) {
@@ -285,6 +291,7 @@ export default function FileExplorer({
                     inputRef={inputRef}
                     createItem={createItem}
                     page={page}
+              
                   />
                 );
               })}
@@ -304,6 +311,7 @@ export default function FileExplorer({
                   pendingName={pendingName}
                   setPendingName={setPendingName}
                   page={page}
+               
                 />
               );
             })}

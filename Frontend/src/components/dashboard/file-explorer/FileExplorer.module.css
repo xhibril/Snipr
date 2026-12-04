@@ -23,13 +23,12 @@
   justify-content: space-between;
   align-items: center;
   height: 2rem;
-  gap:1rem;
-
+  gap: 1rem;
 }
 
-.explorerActions{
+.explorerActions {
   display: flex;
-  gap:.25rem;
+  gap: 0.25rem;
 }
 
 .action {
@@ -96,13 +95,14 @@
   color: rgb(11, 129, 214);
 }
 
+/* for files inside of folders*/
 .folderFiles {
   padding: 0.25rem 0 0 0.25rem;
 }
 
 .fileItem,
 .folderItem {
-  padding: 0.5rem 0;
+  padding: 0.2rem 0;
 }
 
 .fileHeader,
@@ -114,6 +114,16 @@
   display: flex;
   justify-content: start;
   align-items: center;
+  padding: 0.25rem;
+}
+
+.selectedItem {
+  background-color: var(--color-select-item);
+}
+
+.folderHeader:hover,
+.fileHeader:hover {
+  background-color: var(--color-select-item);
 }
 
 .fileName,
@@ -158,7 +168,7 @@
   border: none;
   cursor: pointer;
 
-  padding: 0.2rem 5rem .2rem 0.75rem;
+  padding: 0.2rem 5rem 0.2rem 0.75rem;
 
   width: 100%;
 }
@@ -171,10 +181,8 @@
   color: var(--color-warning);
 }
 
-
-@media (max-width:480px) {
+@media (max-width: 480px) {
   .fileExplorer {
     width: 100%;
   }
 }
-

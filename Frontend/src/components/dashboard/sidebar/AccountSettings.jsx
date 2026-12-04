@@ -1,7 +1,8 @@
 import styles from "./AccountSettings.module.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import apiFetch from "../../utils/Api";
+import { useRef } from "react";
 import { ThemeIcon } from "../../ui/SmallComponents";
 
 import { FiLock, FiUser, FiMail, FiTrash2, FiLogOut } from "react-icons/fi";
@@ -16,7 +17,26 @@ export default function AccountSettings({
 }) {
   const [toggleSettings, setToggleSettings] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const settingsRef = useRef(null);
+  const profileRef = useRef(null);
   const nav = useNavigate();
+
+  useEffect(() => {
+    const closeSettings = (e) => {
+      const profileClicked = profileRef.current?.contains(e.target);
+      const settingsClicked = settingsRef.current?.contains(e.target);
+
+      if (!profileClicked && !settingsClicked) {
+        setToggleSettings(false);
+      }
+    };
+
+    document.addEventListener("click", closeSettings);
+
+    return () => {
+      document.removeEventListener("click", closeSettings);
+    };
+  }, []);
 
   async function logout() {
     try {
@@ -41,6 +61,7 @@ export default function AccountSettings({
   return (
     <div className={styles.container}>
       <div
+        ref={settingsRef}
         className={`${styles.settings} ${toggleSettings ? styles.show : ""}`}
       >
         <div className={styles.settingsGroups}>
@@ -103,8 +124,13 @@ export default function AccountSettings({
       </div>
 
       <div
+        ref={profileRef}
         className={styles.profile}
-        onClick={() => setToggleSettings(!toggleSettings)}
+        onClick={(e) => {
+          e.stopPropagation();
+
+          setToggleSettings(!toggleSettings);
+        }}
       >
         <span className={styles.profileIcon}> {auth?.user?.username[0]}</span>
 
