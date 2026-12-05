@@ -4,6 +4,7 @@ import { FiChevronUp, FiChevronDown } from "react-icons/fi";
 import { RiFolderFill, RiPushpinFill } from "react-icons/ri";
 import FileItem from "./FileItem";
 import NewItem from "../../ui/NewItemInput";
+import { MoreVertical } from "lucide-react";
 export default function FolderItem({
   folder,
   files,
@@ -18,6 +19,7 @@ export default function FolderItem({
   updateItemPinStatus,
   moveSnippet,
   handleContextMenu,
+  contextMenu,
 
   editingTarget,
   setEditingTarget,
@@ -42,7 +44,7 @@ export default function FolderItem({
 
   return (
     <div
-        id={`FOLDER-${folder.id}`}
+      id={`FOLDER-${folder.id}`}
       className={styles.folderItem}
       onDragOver={(e) => e.preventDefault()}
       onDrop={(e) => {
@@ -51,16 +53,21 @@ export default function FolderItem({
         const file = JSON.parse(e.dataTransfer.getData("file"));
 
         if (file.folderId !== folder.id) {
-          moveSnippet({
-            ...file,
-            folderId: folder.id,
-          }, file?.folderId, folder.id);
+          moveSnippet(
+            {
+              ...file,
+              folderId: folder.id,
+            },
+            file?.folderId,
+            folder.id,
+          );
         }
       }}
     >
       <div
-        className={`${styles.folderHeader} ${selectedItem?.data.id === folder.id ? 
-          styles.selectedItem : ""}`}
+        className={`${styles.folderHeader} ${
+          selectedItem?.data.id === folder.id ? styles.selectedItem : ""
+        }`}
         onClick={() => {
           selectItem(folder, "FOLDER");
 
@@ -76,7 +83,7 @@ export default function FolderItem({
 
         {folder.isPinned && (
           <RiPushpinFill
-      className = {styles.pinIcon}
+            className={styles.pinIcon}
             onClick={(e) => {
               e.stopPropagation();
 
@@ -104,21 +111,37 @@ export default function FolderItem({
           <p className={styles.folderName}>{folder.name}</p>
         )}
 
-        {page.itemActions.includes("openFolders") && (
-          <>
-            {isOpen ? (
-              <FiChevronUp className={styles.toggleFolder} />
-            ) : (
-              <FiChevronDown className={styles.toggleFolder} />
-            )}
-          </>
-        )}
+        <div className={styles.itemActions}>
+          {page.itemActions.includes("contextMenu") &&
+          selectedItem?.data.id === folder.id && (
+            <MoreVertical
+              className={styles.itemAction}
+              onClick={(e) => {
+                e.stopPropagation();
+
+                contextMenu
+                  ? handleContextMenu(e, folder, "FOLDER", false)
+                  : handleContextMenu(e, folder, "FOLDER");
+              }}
+            />
+          )}
+
+          {page.itemActions.includes("openFolders") && (
+            <>
+              {isOpen ? (
+                <FiChevronUp className={styles.itemAction} />
+              ) : (
+                <FiChevronDown className={styles.itemAction} />
+              )}
+            </>
+          )}
+        </div>
 
         {page.showExpiration && (
           <span className={styles.daysRemaining}>
-  <span>{folder?.daysRemaining}</span>
-  <span>days</span>
-</span>
+            <span>{folder?.daysRemaining}</span>
+            <span>days</span>
+          </span>
         )}
       </div>
 
@@ -136,9 +159,9 @@ export default function FolderItem({
               renameItem={renameItem}
               pendingName={pendingName}
               setPendingName={setPendingName}
-              editingTarget = {editingTarget}
-              setEditingTarget = {setEditingTarget}
-             
+              editingTarget={editingTarget}
+              setEditingTarget={setEditingTarget}
+              contextMenu = {contextMenu}
             />
           ))}
         </div>
@@ -148,8 +171,8 @@ export default function FolderItem({
         selectedItem?.type === "FOLDER" &&
         selectedItem?.data?.id === folder.id && (
           <NewItem
-          creationType = {creationType}
-          setCreationType = {setCreationType}
+            creationType={creationType}
+            setCreationType={setCreationType}
             page={page}
             inputRef={inputRef}
             createItem={createItem}

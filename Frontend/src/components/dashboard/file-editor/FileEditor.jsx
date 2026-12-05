@@ -14,7 +14,6 @@ import {
   Copy,
 } from "lucide-react";
 
-
 const copyText = (text) => {
   navigator.clipboard.writeText(text);
 };
@@ -40,6 +39,26 @@ export default function FileEditor({ setFiles, file, notify, page }) {
 
   const dirty = JSON.stringify(draft) !== JSON.stringify(original);
 
+  function validateDraft(draft) {
+    if (draft.title.length > 120) {
+      notify("File title cannot be more than 120 characters", "ERROR");
+      return false;
+    }
+    if (draft.body.length > 100_000) {
+      notify("File body limit exceeded", "ERROR");
+      return false;
+    }
+
+    for (const tag of draft.tags ?? []) {
+      if (ValidateInput(tag, "TAG") !== "VALID") {
+        notify(`${tag} is not a valid tag`, "ERORR");
+        return false;
+      }
+    }
+
+    return true;
+  }
+
   const latest = useRef({ dirty, draft, file });
   latest.current = { dirty, draft, file };
 
@@ -58,8 +77,7 @@ export default function FileEditor({ setFiles, file, notify, page }) {
 
   // auto save
   useEffect(() => {
-    return;
-    if (!dirty) return;
+    if (!dirty || !validateDraft(draft)) return;
 
     const timer = setTimeout(() => {
       const snippet = {
@@ -68,7 +86,6 @@ export default function FileEditor({ setFiles, file, notify, page }) {
       };
       updateSnippet(snippet);
     }, 5000);
-
     return () => clearTimeout(timer);
   }, [draft, file]);
 
@@ -77,24 +94,7 @@ export default function FileEditor({ setFiles, file, notify, page }) {
     const previousSnippet = file;
     const previousOriginal = original;
 
-    if (snippet.title.length > 120) {
-      notify("File title cannot be more than 120 characters", "ERROR");
-      return;
-    }
-
-    if (snippet.body.length > 100_000) {
-      notify("File body limit exceeded", "ERROR");
-      return;
-    }
-
-    for (const tag of snippet.tags ?? []) {
-      const tagRes = ValidateInput(tag, "TAG");
-
-      if (tagRes !== "VALID") {
-        notify(`${tag} is not a valid tag`, "ERROR");
-        return;
-      }
-    }
+    if (!validateDraft(snippet)) return;
 
     // opt update
     setFiles((prev) =>
@@ -133,6 +133,7 @@ export default function FileEditor({ setFiles, file, notify, page }) {
 
       if (!res) {
         rollbackSave(previousSnippet, previousOriginal);
+
         return;
       }
       const data = await res.json();
@@ -140,6 +141,7 @@ export default function FileEditor({ setFiles, file, notify, page }) {
       if (!res.ok) {
         notify(data.message || "Could not update snippet", "ERROR");
         rollbackSave(previousSnippet, previousOriginal);
+
         return;
       }
     } finally {
@@ -184,7 +186,6 @@ export default function FileEditor({ setFiles, file, notify, page }) {
           />
 
           <div className={styles.fileActions}>
-            
             <div
               className={styles.toggleTags}
               onClick={() => setToggleTags(!toggleTags)}
@@ -199,12 +200,11 @@ export default function FileEditor({ setFiles, file, notify, page }) {
               ) : (
                 <ChevronDown className={styles.toggleTagsBtn} />
               )}
-              
             </div>
 
-            
             {toggleTags && (
-              <TagInput className = {styles.tagInput}
+              <TagInput
+                className={styles.tagInput}
                 tags={draft?.tags}
                 onChange={setDraft}
                 maxTags={5}
@@ -212,14 +212,15 @@ export default function FileEditor({ setFiles, file, notify, page }) {
               />
             )}
 
-
-   
-              <button className={styles.action}>
-                <Copy className={styles.actionIcon} onClick={() => {
-                  copyText(file?.body)}} />
-                Copy
-              </button>
-          
+            <button className={styles.action}>
+              <Copy
+                className={styles.actionIcon}
+                onClick={() => {
+                  copyText(file?.body);
+                }}
+              />
+              Copy
+            </button>
           </div>
         </div>
 

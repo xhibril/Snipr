@@ -2,6 +2,7 @@
   display: flex;
   flex-direction: column;
   width: 15rem;
+  max-width: 20rem;
   background-color: var(--color-bg-explorer);
   color: var(--color-text);
   gap: 0.5rem;
@@ -135,6 +136,22 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: 0.9rem;
+}
+
+
+.itemAction {
+  width: .95rem;
+
+}
+
+
+.itemActions {
+  display: flex;
+  flex-direction: row;
+  height: 1rem;
+  justify-content: center;
+  align-items: center;
+ 
 }
 
 .daysRemaining {

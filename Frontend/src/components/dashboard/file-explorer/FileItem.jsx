@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import styles from "./FileExplorer.module.css";
 import { RiFile2Fill, RiPushpinFill } from "react-icons/ri";
+import { MoreVertical } from "lucide-react";
 
 export default function FileItem({
   file,
@@ -13,6 +14,7 @@ export default function FileItem({
   pendingName,
   setPendingName,
   selectedItem,
+  contextMenu,
   page,
 }) {
   const editingInputRef = useRef(null);
@@ -71,6 +73,24 @@ export default function FileItem({
           <p className={styles.fileName}>{file.name}</p>
         )}
 
+
+
+<div className = {styles.itemActions}>
+
+  {page.itemActions.includes("contextMenu")  &&
+   selectedItem?.data.id === file.id && (
+  <MoreVertical
+    className={styles.itemAction}
+    onClick={(e) => {
+      e.stopPropagation();
+
+      contextMenu
+        ? handleContextMenu(e, file, "FILE", false)
+        : handleContextMenu(e, file, "FILE");
+    }}
+  />
+)}
+</div>
         {page.showExpiration && (
        <span className={styles.daysRemaining}>
   <span>{file?.daysRemaining}</span>

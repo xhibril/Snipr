@@ -140,7 +140,12 @@ export default function FileExplorer({
   }, [contextMenu]);
 
 
-  function handleContextMenu(e, file, type) {
+  function handleContextMenu(e, file, type, toggle = true) {
+    if(!toggle){
+      setContextMenu(null);
+      return;
+    }
+
     e.preventDefault();
     setCreationType(null);
     setEditingTarget(null);
@@ -292,6 +297,8 @@ export default function FileExplorer({
                     createItem={createItem}
                     page={page}
               
+                    contextMenu = {contextMenu}
+                    setContextMenu = {setContextMenu}
                   />
                 );
               })}
@@ -311,6 +318,7 @@ export default function FileExplorer({
                   pendingName={pendingName}
                   setPendingName={setPendingName}
                   page={page}
+                  contextMenu = {contextMenu}
                
                 />
               );
